@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test – Wprowadzenie do psychologii</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 12px;
+  background: #f5f5f5;
+}
+h2 {
+  text-align: center;
+}
+.question {
+  background: #fff;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+}
+.answers label {
+  display: block;
+  padding: 8px;
+  margin: 6px 0;
+  background: #eef;
+  border-radius: 8px;
+}
+input[type=radio] {
+  transform: scale(1.3);
+  margin-right: 8px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  background: #2b6cb0;
+  color: white;
+}
+button:hover {
+  background: #234e7a;
+}
+textarea {
+  width: 100%;
+  height: 120px;
+  font-size: 16px;
+}
+.result {
+  background: #fff;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+.wrong {
+  color: #b00020;
+}
+.correct {
+  color: #006400;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Test – Wprowadzenie do psychologii</h2>
+
+<form id="quizForm"></form>
+
+<button onclick="checkAnswers()">Sprawdź wynik</button>
+
+<div class="result" id="result"></div>
+
+<script>
+// ===== PYTANIA ZAMKNIĘTE =====
+const questions = [
+{q:"Za ojca psychologii uznaje się:",a:["Z. Freud","P. Zimbardo","A. Bandura","W. Wundt"],c:3,e:"Wilhelm Wundt założył pierwsze laboratorium psychologiczne w 1879 r."},
+{q:"Psychologia poznawcza bada głównie:",a:["emocje","procesy myślowe","rozwój fizyczny","osobowość"],c:1,e:"Skupia się na myśleniu, pamięci i języku."},
+{q:"Twórcą psychoanalizy był:",a:["A. Freud","I. Pawłow","Z. Freud","B. Skinner"],c:2,e:"Zygmunt Freud stworzył psychoanalizę."},
+{q:"S→R to zależność charakterystyczna dla:",a:["poznania","psychoanalizy","behawioryzmu","humanizmu"],c:2,e:"Behawioryzm bada reakcję na bodziec."},
+{q:"Hipokamp odpowiada za:",a:["ruch","pamięć","emocje","sen"],c:1,e:"Jest kluczowy dla pamięci i uczenia się."},
+{q:"Eksperyment konformizmu przeprowadził:",a:["Zimbardo","Asch","Bandura","Milgram"],c:1,e:"Solomon Asch badał wpływ grupy."},
+{q:"Pamięć krótkotrwała trwa:",a:["sekundy–minuty","dni","lata","całe życie"],c:0,e:"Utrzymuje informacje bardzo krótko."},
+{q:"Superego reprezentuje:",a:["popędy","rzeczywistość","normy moralne","instynkty"],c:2,e:"To internalizacja norm i wartości."},
+{q:"Metoda manipulacji zmiennymi to:",a:["wywiad","obserwacja","eksperyment","test"],c:2,e:"Eksperyment bada zależności przyczynowe."},
+{q:"Wiedza potoczna opiera się na:",a:["eksperymentach","statystyce","doświadczeniu","teoriach"],c:2,e:"To wiedza codzienna i intuicyjna."}
+];
+
+// ===== PYTANIA OTWARTE =====
+const openQuestions = [
+{q:"Kim był Wilhelm Wundt i dlaczego uznaje się go za ojca psychologii?",a:"Założył w 1879 r. pierwsze laboratorium psychologiczne, czyniąc psychologię nauką eksperymentalną."},
+{q:"Na czym polegała rewolucja poznawcza?",a:"Przywróciła badania nad procesami umysłowymi: myśleniem, pamięcią i językiem."},
+{q:"Jakie były główne założenia psychoanalizy Freuda?",a:"Zachowanie człowieka jest sterowane przez nieświadome popędy i konflikty."}
+];
+
+// ===== LOSOWANIE =====
+const selected = questions.sort(() => 0.5 - Math.random()).slice(0,10);
+const openQ = openQuestions[Math.floor(Math.random()*openQuestions.length)];
+const form = document.getElementById("quizForm");
+
+// ===== GENEROWANIE =====
+selected.forEach((q,i)=>{
+form.innerHTML += `
+<div class="question">
+<strong>${i+1}. ${q.q}</strong>
+<div class="answers">
+${q.a.map((ans,j)=>`
+<label><input type="radio" name="q${i}" value="${j}"> ${ans}</label>
+`).join("")}
+</div>
+</div>`;
+});
+
+form.innerHTML += `
+<div class="question">
+<strong>Pytanie otwarte:</strong><br>${openQ.q}
+<textarea></textarea>
+</div>`;
+
+// ===== WYNIK =====
+function checkAnswers(){
+let score=0;
+let summary="";
+selected.forEach((q,i)=>{
+const u=document.querySelector(`input[name="q${i}"]:checked`);
+if(u && parseInt(u.value)===q.c){score++}
+else{
+summary+=`<p class="wrong">❌ ${q.q}<br>
+✔ ${q.a[q.c]}<br>${q.e}</p>`;
+}
+});
+let percent=Math.round(score/10*100);
+document.getElementById("result").innerHTML=
+`<h3>Wynik: ${score}/10 (${percent}%)</h3>`+
+summary+
+`<h4>Odpowiedź wzorcowa (pyt. otwarte):</h4>
+<p class="correct">${openQ.a}</p>`;
+}
+</script>
+
+</body>
+</html>
